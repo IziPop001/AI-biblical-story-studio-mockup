@@ -10,3 +10,40 @@
 @media(max-width:640px){.audience-controls{grid-template-columns:1fr 1fr}.audience-controls label{grid-column:1}.audience-controls select{grid-column:2}}
 .review-body{grid-template-columns:1fr}.job-card pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:12px;padding:12px;background:var(--viz-panel);border-radius:8px}.job-card details{margin:12px 0}.job-card summary{cursor:pointer;font-weight:600}.job-status{font-weight:700;color:#98703b}.job-controls{display:grid;gap:8px;margin-top:14px;border-top:1px solid var(--viz-border);padding-top:12px}.job-controls select{max-width:220px}.queue-row{padding:10px 0;border-bottom:1px solid var(--viz-border)}
 .login-screen{min-height:95vh;display:grid;place-items:center;padding:24px}.login-card{width:min(100%,440px);padding:28px}.login-card h1{font-size:32px}.account-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--viz-border)}.account-row span{flex:1}#loginError{color:#b44}
+
+/* Discover: hover/focus dropdowns on the four entry buttons */
+.hero{position:relative;z-index:5}
+.entry-item{position:relative;min-width:0;display:flex}
+.entry-item>.entrybtn{width:100%}
+.entry-menu{position:absolute;top:100%;left:0;min-width:100%;width:max-content;max-width:250px;padding-top:7px;z-index:30;text-align:left;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s ease,transform .16s ease,visibility 0s linear .16s;pointer-events:none}
+.entry-item:nth-child(3) .entry-menu,.entry-item:nth-child(4) .entry-menu{left:auto;right:0}
+.entry-item:hover .entry-menu,.entry-item:focus-within .entry-menu{opacity:1;visibility:visible;transform:none;transition-delay:0s;pointer-events:auto}
+.entry-item.menu-closed .entry-menu{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.entry-menu-inner{background:var(--card);border:1px solid var(--border);border-radius:11px;box-shadow:0 12px 30px #30241424;padding:6px;max-height:340px;overflow:auto}
+.entry-menu-head{font:15px/1.3 Georgia,serif;padding:6px 9px 4px;color:var(--text)}
+.entry-menu-label{font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:800;padding:7px 9px 3px;border-top:1px solid var(--border);margin-top:4px}
+.entry-menu-head+.entry-menu-label{border-top:0;margin-top:0}
+.entry-option{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;border:0;background:transparent;color:var(--text);border-radius:7px;padding:6px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.entry-option small{color:var(--gold);font-size:10px;font-weight:500}
+.entry-option:hover,.entry-option:focus-visible{background:var(--panel);outline:none}
+.entry-option:focus-visible{box-shadow:inset 0 0 0 2px var(--gold)}
+@media(max-width:660px){.entry-menu{max-width:190px}.entry-option{white-space:normal}.entry-item:nth-child(n) .entry-menu{left:0;right:auto}.entry-item:nth-child(n+3) .entry-menu{left:auto;right:0}}
+
+/* Discover: A Verse — characters & locations list */
+.verse-cast{max-width:700px;margin:14px auto 0;padding:13px 15px;text-align:left;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:11px;background:var(--card)}
+.verse-cast-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.verse-cast-head strong{font-size:13px}
+.verse-cast-head .small{color:var(--gold);font-weight:600}
+.verse-cast-note{margin:8px 0 0;padding:6px 9px;background:var(--panel);border-radius:7px;color:var(--text)}
+.verse-cast-cols{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:10px}
+.cast-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cast-chips .chip{cursor:default}
+.cast-person::before{content:'♙ ';color:var(--gold)}
+.cast-place::before{content:'⌖ ';color:var(--gold)}
+.verse-cast-foot{margin:10px 0 0}
+@media(max-width:560px){.verse-cast-cols{grid-template-columns:1fr}}
+
+/* Produce: Phase 2 resolution limit */
+.phase-badge{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:20px;background:#f4ead8;color:#8a6530;font-size:10px;font-weight:800;letter-spacing:.3px;vertical-align:middle}
+.res-note{margin:8px 0 0;padding:8px 10px;border:1px solid #e6d3b0;border-left:3px solid var(--gold);border-radius:8px;background:#fbf6ec;color:var(--text);font-size:11.5px;line-height:1.5}
+#resolution option:disabled{color:#9a9a9a}
